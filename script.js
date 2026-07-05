@@ -1,7 +1,8 @@
 // ============================================
 // AÑO DINÁMICO EN EL FOOTER
 // ============================================
-document.getElementById('year').textContent = new Date().getFullYear();
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 // ============================================
 // MENÚ MÓVIL
@@ -9,24 +10,26 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const navToggle = document.getElementById('nav-toggle');
 const mainNav = document.getElementById('main-nav');
 
-navToggle.addEventListener('click', () => {
-  const isOpen = mainNav.classList.toggle('open');
-  navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-});
-
-// Cierra el menú al pulsar un enlace (útil en móvil)
-mainNav.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    mainNav.classList.remove('open');
-    navToggle.setAttribute('aria-expanded', 'false');
+if (navToggle && mainNav) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
   });
-});
+
+  // Cierra el menú al pulsar un enlace (útil en móvil)
+  mainNav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
 
 // ============================================
 // REVELADO SUAVE AL HACER SCROLL
 // ============================================
 const revealTargets = document.querySelectorAll(
-  '.specialty-card, .timeline-step, .about-inner, .contact-inner'
+  '.specialty-card, .timeline-step, .about-inner, .locations-grid, .contact-inner'
 );
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,7 +38,7 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window) {
   revealTargets.forEach((el) => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(16px)';
-    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
   });
 
   const observer = new IntersectionObserver(
@@ -48,7 +51,7 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window) {
         }
       });
     },
-    { threshold: 0.15 }
+    { threshold: 0.12 }
   );
 
   revealTargets.forEach((el) => observer.observe(el));
@@ -60,18 +63,22 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window) {
 const contactForm = document.getElementById('contact-form');
 const formStatus = document.getElementById('form-status');
 
-contactForm.addEventListener('submit', (event) => {
-  event.preventDefault();
+if (contactForm && formStatus) {
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
 
-  if (!contactForm.checkValidity()) {
-    formStatus.textContent = 'Revisa los campos obligatorios antes de enviar.';
-    formStatus.style.color = '#E2A0A0';
-    return;
-  }
+    formStatus.classList.remove('ok', 'error');
 
-  // Aquí se conectará más adelante el envío real (email, API, etc.)
-  // Por ahora, solo confirmamos al usuario que hemos recibido los datos.
-  formStatus.textContent = 'Solicitud enviada. Te responderé en 24–48h laborables.';
-  formStatus.style.color = '';
-  contactForm.reset();
-});
+    if (!contactForm.checkValidity()) {
+      formStatus.textContent = 'Revise los campos obligatorios antes de enviar.';
+      formStatus.classList.add('error');
+      return;
+    }
+
+    // PENDIENTE: conectar aquí el envío real (Formspree, función serverless en Vercel, etc.)
+    // Por ahora solo se confirma al paciente que los datos son correctos.
+    formStatus.textContent = 'Solicitud enviada. Le responderé personalmente en 24–48 h laborables.';
+    formStatus.classList.add('ok');
+    contactForm.reset();
+  });
+}
