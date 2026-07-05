@@ -277,7 +277,7 @@ section[id] { scroll-margin-top: 96px; }
 }
 .specialty-card {
   position: relative;
-  padding: 40px 36px;
+  padding: 44px 40px 40px;
   background: var(--bg);
   border: 1px solid var(--line);
   border-top: 2px solid var(--line-gold);
@@ -299,8 +299,12 @@ section[id] { scroll-margin-top: 96px; }
   color: var(--line-gold);
 }
 .specialty-card.featured .specialty-index { color: var(--amber); }
-.specialty-icon { color: var(--amber-dark); width: 38px; height: 38px; margin-bottom: 20px; }
-.specialty-card h3 { max-width: 88%; }
+.specialty-card h3 {
+  max-width: 82%;
+  font-size: 1.34rem;
+  margin-bottom: 0.55em;
+  letter-spacing: -0.01em;
+}
 .specialty-card p { font-size: 0.96rem; margin-bottom: 0; }
 
 /* ============================================
@@ -402,6 +406,64 @@ section[id] { scroll-margin-top: 96px; }
 .form-status.ok { color: #9DBBA0; }
 .form-status.error { color: #E2A0A0; }
 
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primary:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.form-consent input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  accent-color: var(--amber);
+}
+.form-consent label {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #C9CFD3;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.form-consent a { color: var(--amber); }
+
+.privacy-note {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,0.14);
+}
+.privacy-note p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #9AA3A9;
+}
+.privacy-note a { color: var(--amber); }
+
+/* ============================================
+   LEGAL (política de privacidad)
+   ============================================ */
+.legal-inner { max-width: 760px; }
+.legal-title { margin-top: 0; }
+.legal h2 { font-size: 1.3rem; margin-top: 1.6em; }
+.legal p { font-size: 1rem; }
+.legal-updated { color: var(--clay); font-size: 0.9rem; margin-top: 2.4em; }
+
 /* ============================================
    FOOTER
    ============================================ */
@@ -413,6 +475,14 @@ section[id] { scroll-margin-top: 96px; }
   gap: 8px;
   font-size: 0.8rem;
   color: var(--clay);
+}
+.footer-link {
+  color: var(--clay);
+  text-decoration: none;
+}
+.footer-link:hover {
+  color: var(--amber-dark);
+  text-decoration: underline;
 }
 
 /* ============================================

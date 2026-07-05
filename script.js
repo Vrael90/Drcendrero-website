@@ -62,12 +62,26 @@ if (!prefersReducedMotion && 'IntersectionObserver' in window) {
 // ============================================
 const contactForm = document.getElementById('contact-form');
 const formStatus = document.getElementById('form-status');
+const privacyConsent = document.getElementById('privacy-consent');
+const submitBtn = document.getElementById('submit-btn');
+
+if (privacyConsent && submitBtn) {
+  privacyConsent.addEventListener('change', () => {
+    submitBtn.disabled = !privacyConsent.checked;
+  });
+}
 
 if (contactForm && formStatus) {
   contactForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
     formStatus.classList.remove('ok', 'error');
+
+    if (privacyConsent && !privacyConsent.checked) {
+      formStatus.textContent = 'Debe aceptar la política de privacidad antes de enviar el formulario.';
+      formStatus.classList.add('error');
+      return;
+    }
 
     if (!contactForm.checkValidity()) {
       formStatus.textContent = 'Revise los campos obligatorios antes de enviar.';
@@ -80,5 +94,6 @@ if (contactForm && formStatus) {
     formStatus.textContent = 'Solicitud enviada. Le responderé personalmente en 24–48 h laborables.';
     formStatus.classList.add('ok');
     contactForm.reset();
+    if (submitBtn) submitBtn.disabled = true;
   });
 }
